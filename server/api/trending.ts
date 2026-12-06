@@ -8,7 +8,7 @@ export default defineEventHandler(async () => {
 
   const response = await $fetch<APIResponse<(Movie | TV)[]>>(
     `/trending/all/day?language=en-US`,
-  config
+    config
   )
 
   const filteredResults = response.results.filter((result: Movie | TV) => {
