@@ -1,7 +1,8 @@
 export {
+  PaginationRoot as default,
   PaginationRoot as Pagination,
   PaginationList,
-  PaginationListItem,
+  PaginationListItem
 } from 'radix-vue'
 export { default as PaginationEllipsis } from './PaginationEllipsis.vue'
 export { default as PaginationFirst } from './PaginationFirst.vue'
