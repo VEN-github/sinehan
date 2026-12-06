@@ -1,5 +1,4 @@
 export {
-  PaginationRoot as default,
   PaginationRoot as Pagination,
   PaginationList,
   PaginationListItem,
