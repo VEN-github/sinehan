@@ -127,6 +127,12 @@ export default defineNuxtConfig({
       vidSrcUrl: process.env.VID_SRC_URL
     }
   },
+  routeRules: {
+    '/': { swr: 300 },
+    '/movies': { swr: 300 },
+    '/tv-shows': { swr: 300 },
+    '/my-list': { ssr: false }
+  },
   lucide: {
     namePrefix: 'Icon'
   }
