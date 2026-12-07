@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  devtools: { enabled: true },
   modules: [
     '@nuxt/eslint',
     '@nuxtjs/tailwindcss',
@@ -9,7 +10,17 @@ export default defineNuxtConfig({
     'nuxt-lucide-icons',
     'dayjs-nuxt'
   ],
-  devtools: { enabled: true },
+  css: ['~/assets/css/animation.css'],
+  eslint: {
+    checker: true,
+    config: {
+      stylistic: {
+        semi: false,
+        indent: 2,
+        quotes: 'single'
+      }
+    }
+  },
   app: {
     head: {
       htmlAttrs: {
@@ -94,33 +105,6 @@ export default defineNuxtConfig({
     }
     // pageTransition: { name: 'page', mode: 'out-in' }
   },
-  css: ['~/assets/css/animation.css'],
-  runtimeConfig: {
-    tmdbApiKey: process.env.TMDB_API_KEY,
-    public: {
-      tmdbPublicApiUrl: process.env.TMDB_PUBLIC_API_URL,
-      vidSrcUrl: process.env.VID_SRC_URL
-    }
-  },
-  routeRules: {
-    '/': { cache: { swr: true } },
-    '/movies': { cache: { swr: true } },
-    '/tv-shows': { cache: { swr: true } },
-    '/my-list': { ssr: false }
-  },
-  eslint: {
-    checker: true,
-    config: {
-      stylistic: {
-        semi: false,
-        indent: 2,
-        quotes: 'single'
-      }
-    }
-  },
-  lucide: {
-    namePrefix: 'Icon'
-  },
   vuefire: {
     auth: {
       enabled: true,
@@ -135,5 +119,21 @@ export default defineNuxtConfig({
       appId: process.env.FIREBASE_APP_ID,
       measurementId: process.env.FIREBASE_MEASUREMENT_ID
     }
+  },
+  runtimeConfig: {
+    tmdbApiKey: process.env.TMDB_API_KEY,
+    public: {
+      tmdbPublicApiUrl: process.env.TMDB_PUBLIC_API_URL,
+      vidSrcUrl: process.env.VID_SRC_URL
+    }
+  },
+  routeRules: {
+    '/': { swr: 300 },
+    '/movies': { swr: 300 },
+    '/tv-shows': { swr: 300 },
+    '/my-list': { ssr: false }
+  },
+  lucide: {
+    namePrefix: 'Icon'
   }
 })
