@@ -82,9 +82,9 @@
 
 <script setup lang="ts">
 import { FirebaseError } from 'firebase/app'
-import { signInWithEmailAndPassword, type Auth } from 'firebase/auth'
+import { signInWithEmailAndPassword } from 'firebase/auth'
 
-const auth = useFirebaseAuth() as Auth
+const auth = useFirebaseAuth()
 const router = useRouter()
 const models = reactive({
   email: '',
@@ -100,6 +100,10 @@ async function login() {
   try {
     clearTimeout(timeout)
     errorMessage.value = null
+    if (!auth) {
+      throw new Error('Firebase Auth is only available in the browser.')
+    }
+
     await signInWithEmailAndPassword(auth, models.email, models.password)
     router.go(0)
   } catch (error) {

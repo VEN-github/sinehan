@@ -112,13 +112,13 @@
 
 <script setup lang="ts">
 import { FirebaseError } from 'firebase/app'
-import { createUserWithEmailAndPassword, updateProfile, type Auth } from 'firebase/auth'
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
 
 definePageMeta({
   layout: false
 })
 
-const auth = useFirebaseAuth() as Auth
+const auth = useFirebaseAuth()
 const router = useRouter()
 const models = reactive({
   firstName: '',
@@ -141,6 +141,10 @@ async function createUser() {
 
     if (models.password !== models.confirmPassword) {
       throw new Error('Password does not match.')
+    }
+
+    if (!auth) {
+      throw new Error('Firebase Auth is only available in the browser.')
     }
 
     const userCredential = await createUserWithEmailAndPassword(auth, models.email, models.password)

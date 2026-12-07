@@ -13,21 +13,21 @@
 
 <script setup lang="ts">
 import { FirebaseError } from 'firebase/app'
-import { signOut, type Auth } from 'firebase/auth'
+import { signOut } from 'firebase/auth'
 import { useToast } from '@/components/ui/toast/use-toast'
 
-const auth = useFirebaseAuth() as Auth
+const auth = useFirebaseAuth()
 const user = useCurrentUser()
 const router = useRouter()
 const { toast } = useToast()
-const displayName = ref<string | null>(null)
-
-onMounted(() => {
-  displayName.value = user.value?.displayName || null
-})
+const displayName = computed(() => user.value?.displayName || null)
 
 async function logout() {
   try {
+    if (!auth) {
+      throw new Error('Firebase Auth is only available in the browser.')
+    }
+
     await signOut(auth)
     router.go(0)
   } catch (error) {

@@ -6,10 +6,19 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     'shadcn-nuxt',
     '@nuxt/fonts',
-    'nuxt-vuefire',
     'nuxt-lucide-icons',
-    'dayjs-nuxt'
+    'dayjs-nuxt',
+    (_options, nuxt) => {
+      if (nuxt.options.nitro.preset === 'cloudflare_pages') {
+        // Avoid including VueFire's Node-only Firebase Admin plugin in the Pages Worker.
+        delete process.env.GOOGLE_APPLICATION_CREDENTIALS
+      }
+    },
+    'nuxt-vuefire'
   ],
+  nitro: {
+    preset: 'cloudflare_pages'
+  },
   css: ['~/assets/css/animation.css'],
   eslint: {
     checker: true,
@@ -107,8 +116,7 @@ export default defineNuxtConfig({
   },
   vuefire: {
     auth: {
-      enabled: true,
-      sessionCookie: true
+      enabled: false
     },
     config: {
       apiKey: process.env.FIREBASE_API_KEY,
