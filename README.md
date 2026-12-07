@@ -56,16 +56,3 @@ npm run build
 ```sh
 npm run lint
 ```
-
-## Deploy to Cloudflare Pages
-
-Use `npm run build` as the build command and `dist` as the output directory, then deploy with:
-
-```sh
-npx wrangler pages deploy dist/
-```
-
-Firebase Auth runs in the browser on Cloudflare Pages. Server-side Firebase Admin session cookies
-are disabled, so the Worker cannot identify the signed-in user during SSR. Do not configure
-`GOOGLE_APPLICATION_CREDENTIALS` for this deployment; Firebase client settings and the TMDB
-variables from `.env.example` are still required.
